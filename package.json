@@ -1,0 +1,9 @@
+{
+  "name": "lupad",
+  "private": true,
+  "version": "0.0.0",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "lupad-customer": "pnpm --filter lupad-customer start"
+  }
+}
