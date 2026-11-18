@@ -1,17 +1,18 @@
-import { Text, View, StyleSheet } from "react-native";
+import { Text, StyleSheet, Platform } from "react-native";
+import { AppleMaps, GoogleMaps } from 'expo-maps';
 
 export default function Index() {
-  return (
-    <View style={styles.container}>
-      <Text>Edit src/app/index.tsx to edit this screen.</Text>
-    </View>
-  );
+  if (Platform.OS === 'ios') {
+    return <AppleMaps.View style={styles.map} />;
+  } else if (Platform.OS === 'android') {
+    return <GoogleMaps.View style={styles.map} />;
+  } else {
+    return <Text>Maps are only available on Android and iOS</Text>;
+  }
 }
 
 const styles = StyleSheet.create({
-  container: {
+  map: {
     flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
   },
 });
